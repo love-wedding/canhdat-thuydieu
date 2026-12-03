@@ -1151,7 +1151,7 @@
                     style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;">
                     <div disabled="" contenteditable="false"
                       style="width: 100%; min-width: 20px; font-size: 26px; text-align: center; font-weight: normal; font-style: normal; color: rgb(255, 255, 255); font-family: &quot;BrikeyMoura Regular&quot;; line-height: normal; letter-spacing: 0px; text-transform: uppercase; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">
-                      17 : 00 , thứ 7 </div>
+                      17 : 00 , thứ 6 </div>
                   </div>
                 </div>
               </div>
@@ -1287,7 +1287,7 @@
                     style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;">
                     <div disabled="" contenteditable="false"
                       style="width: 100%; min-width: 20px; font-size: 26px; text-align: center; font-weight: normal; font-style: normal; color: rgb(255, 255, 255); font-family: &quot;BrikeyMoura Regular&quot;; line-height: normal; letter-spacing: 0px; text-transform: uppercase; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">
-                      11 : 00 , chủ nhật</div>
+                      11 : 00 , thứ 7</div>
                   </div>
                 </div>
               </div>
@@ -1311,7 +1311,7 @@
                     style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;">
                     <div disabled="" contenteditable="false"
                       style="width: 100%; min-width: 20px; font-size: 19px; text-align: center; font-weight: normal; font-style: normal; color: rgb(255, 255, 255); font-family: &quot;BrikeyMoura Regular&quot;; line-height: 1.57; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">
-                      Tức Ngày 04 Tháng 12 Năm Bính Ngọ</div>
+                      Tức Ngày 04 Tháng 11 Năm Bính Ngọ</div>
                   </div>
                 </div>
               </div>
@@ -2242,18 +2242,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-    // =====================================
-    // CẤU HÌNH NGÀY GIỜ ĐẾM NGƯỢC
-    // =====================================
-    const weddingDate = new Date("2026-12-12T00:00:00+11:00").getTime();
+    // Ngày cưới: 12/12/2026 lúc 00:00 theo giờ Việt Nam
+    const weddingDate = new Date("2026-12-12T00:00:00+07:00").getTime();
 
     function updateCountdown() {
         const countdowns = document.querySelectorAll(".plugin-countdown");
+        const now = Date.now();
 
-        const now = new Date().getTime();
-        let distance = weddingDate - now;
-
-        if (distance < 0) distance = 0;
+        let distance = Math.max(0, weddingDate - now);
 
         const days = Math.floor(distance / (1000 * 60 * 60 * 24));
         const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
@@ -2262,7 +2258,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         countdowns.forEach(function (countdown) {
             const boxes = countdown.querySelectorAll(":scope > div");
-
             const values = [days, hours, minutes, seconds];
 
             boxes.forEach(function (box, index) {
@@ -2275,10 +2270,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Chạy ngay khi tải trang
     updateCountdown();
-
-    // Cập nhật mỗi giây
     setInterval(updateCountdown, 1000);
 });
 </script>
